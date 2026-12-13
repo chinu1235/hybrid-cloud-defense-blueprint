@@ -1,0 +1,24 @@
+control_id,layer,name,control_type,description
+C-FW-01,Firewall,Perimeter NGFW with stateful default-deny,preventive,"Stateful inspection at the Internet edge, explicit allow-list, dynamic threat-intel blocklist, HA pair."
+C-FW-02,Firewall,Application-layer filtering,preventive,"App-ID, URL categories, TLS decryption with exemptions and DNS inspection on perimeter and proxy."
+C-FW-03,Firewall,Internal segmentation firewall,preventive,"Zone-based east-west filtering between user, app, core, database and management zones, different vendor from the perimeter."
+C-FW-04,Firewall,Cloud security groups and NACLs,preventive,"Least-privilege SG-to-SG rules, no 0.0.0.0/0 ingress except the load balancer, deny-by-default NACLs."
+C-FW-05,Firewall,Cloud egress control,preventive,"AWS Network Firewall domain allow-list, Route 53 DNS Firewall, no internet route for the data tier."
+C-FW-06,Firewall,Web application firewall,preventive,"On-prem reverse proxy WAF and AWS WAF with OWASP rules, bot control and rate limiting."
+C-FW-07,Firewall,DDoS protection and rate limiting,preventive,"Upstream scrubbing / CDN or AWS Shield, connection limits at the edge."
+C-IDS-01,IDS/IPS,Inline network IPS,preventive,"Blocking signatures on perimeter, DMZ-to-internal boundary and cloud edge."
+C-IDS-02,IDS/IPS,Passive network IDS sensors,detective,"Suricata and Zeek on TAP/SPAN ports for DMZ, user, application and database segments."
+C-IDS-03,IDS/IPS,Cloud network and API threat detection,detective,"Traffic Mirroring sensor, GuardDuty, VPC Flow Logs and CloudTrail analytics."
+C-IDS-04,IDS/IPS,Host IDS and file-integrity monitoring,detective,"Wazuh/EDR agents on servers, domain controllers and cloud instances."
+C-IDS-05,IDS/IPS,SIEM correlation and SOC playbooks,detective,"Centralised correlation of on-prem and cloud alerts, triage runbooks and escalation."
+C-MAL-01,Malware,Email security gateway,preventive,"Anti-spam, multi-engine AV, SPF/DKIM/DMARC enforcement, URL rewriting, attachment type blocking and macro stripping."
+C-MAL-02,Malware,Sandbox detonation,detective,"Unknown attachments, downloads and EDR-submitted files are detonated in an isolated sandbox; verdicts become blocklists."
+C-MAL-03,Malware,EDR and next-gen antivirus,preventive,"Behavioural detection, exploit mitigation and remote isolation on every endpoint and server."
+C-MAL-04,Malware,Application allow-listing and script restrictions,preventive,Servers run only approved binaries; Office macros from the Internet are blocked.
+C-MAL-05,Malware,DNS security and sinkholing,preventive,Malicious and newly registered domains are blocked at the resolver; DNS tunnelling is detected.
+C-MAL-06,Malware,Immutable offline backups (3-2-1-1),corrective,"Three copies, two media, one offsite and one immutable or offline copy, restore-tested."
+C-ID-01,Identity,MFA and privileged access management,preventive,"MFA on VPN and admin access, jump host with session recording, just-in-time privileges."
+C-ID-02,Identity,Secrets management and credential scanning,preventive,"No long-lived keys in code, secret scanning on repositories, short-lived cloud credentials."
+C-OPS-01,Operations,Vulnerability and patch management,preventive,"Authenticated scanning, patch SLAs by severity, internal patch server."
+C-OPS-02,Operations,Configuration drift detection and IaC scanning,detective,CSPM and infrastructure-as-code checks catch open security groups and public storage.
+C-OPS-03,Operations,Centralised tamper-resistant logging,detective,All logs forwarded over TLS to the SIEM with write-once retention.

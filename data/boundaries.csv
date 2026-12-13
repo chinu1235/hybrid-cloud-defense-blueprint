@@ -1,0 +1,8 @@
+boundary_id,name,enforcement_point,description
+B1,Internet <-> on-premises (north-south perimeter),"Perimeter NGFW pair (HA), inline IPS","All traffic between the Internet and the DMZ or any internal zone, including outbound egress."
+B2,DMZ <-> internal,"Internal firewall cluster (ISFW, different vendor from perimeter)",Second firewall layer; the DMZ may only reach named internal services.
+B3,Internal segmentation,Internal firewall cluster (ISFW),"User, application, core and database zones are separated; only required flows are allowed."
+B4,On-premises <-> cloud (hybrid link),NGFW IPsec tunnel zone + cloud-side security groups and AWS Network Firewall,The trust boundary attackers most often abuse; every flow is explicitly listed and inspected inside the tunnel.
+B5,Cloud <-> Internet,"AWS WAF + ALB, NAT gateway, AWS Network Firewall",Public ingress to the VPC and controlled egress.
+B6,Cloud tier-to-tier,Security groups (SG-to-SG references) and NACLs,"Micro-segmentation between load balancer, application, data and security tooling subnets."
+B7,Management plane,Internal firewall cluster (ISFW) + jump host/PAM,Telemetry flowing into the security tooling zone and administrative access flowing out of it.

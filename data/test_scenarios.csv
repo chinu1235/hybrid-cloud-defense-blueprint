@@ -1,0 +1,29 @@
+scenario,src_ip,dst_ip,protocol,port,expected,expected_rule
+Customer browses the public site,198.51.100.7,10.10.10.10,tcp,443,allow,FW-101
+Customer mail arrives at the gateway,198.51.100.7,10.10.10.20,tcp,25,allow,FW-102
+Attacker scans an internal app server from the Internet,198.51.100.7,10.10.30.40,tcp,8443,deny,FW-110
+Attacker connects straight to the on-prem database,198.51.100.7,10.10.50.10,tcp,1433,deny,FW-110
+Attacker tries SMTP to the internal mail server,198.51.100.7,10.10.30.25,tcp,25,deny,FW-110
+Compromised reverse proxy pivots to the database,10.10.10.10,10.10.50.10,tcp,1433,deny,FW-207
+Reverse proxy forwards a request to the app tier,10.10.10.10,10.10.30.40,tcp,8443,allow,FW-201
+User workstation connects directly to the database,10.10.20.15,10.10.50.10,tcp,1433,deny,FW-306
+App server queries the database,10.10.30.40,10.10.50.10,tcp,1433,allow,FW-305
+Ransomware: SMB from one workstation to another,10.10.20.15,10.10.20.16,tcp,445,deny,FW-307
+Workstation opens RDP to the domain controller,10.10.20.15,10.10.40.5,tcp,3389,deny,FW-307
+User browses the Internet directly (bypassing proxy),10.10.20.15,93.184.216.34,tcp,443,deny,FW-110
+Browser tries QUIC to the Internet,10.10.20.15,93.184.216.34,udp,443,deny,FW-108
+User browses through the secure web proxy,10.10.20.15,10.10.10.50,tcp,3128,allow,FW-204
+Proxy fetches a web page for the user,10.10.10.50,93.184.216.34,tcp,443,allow,FW-105
+Malware beacon from an app server to a C2 host,10.10.30.40,203.0.113.99,tcp,443,deny,FW-110
+Sandboxed sample tries to reach the Internet,10.10.90.30,8.8.8.8,tcp,53,deny,FW-109
+Jump host opens RDP to the domain controller,10.10.90.5,10.10.40.5,tcp,3389,allow,FW-704
+Cloud VPN gateway builds the IPsec tunnel,203.0.113.50,192.0.2.10,udp,500,allow,FW-401
+Rogue host probes the IPsec endpoint,198.51.100.7,192.0.2.10,udp,500,deny,FW-408
+Cloud app server reads the on-prem database,10.20.10.5,10.10.50.10,tcp,1433,allow,FW-403
+Compromised cloud workload scans the user LAN,10.20.10.5,10.10.20.15,tcp,445,deny,FW-407
+Cloud log forwarder sends events to the SIEM,10.20.90.20,10.10.90.10,tcp,6514,allow,FW-406
+Customer reaches the cloud load balancer,198.51.100.7,10.20.1.10,tcp,443,allow,FW-501
+Attacker connects directly to the cloud database,198.51.100.7,10.20.20.10,tcp,5432,deny,FW-504
+Load balancer forwards to the cloud app tier,10.20.1.10,10.20.10.5,tcp,8443,allow,FW-601
+Load balancer tries to reach the database directly,10.20.1.10,10.20.20.10,tcp,5432,deny,FW-606
+Cloud database tries to call out to the Internet,10.20.20.10,203.0.113.99,tcp,443,deny,FW-503

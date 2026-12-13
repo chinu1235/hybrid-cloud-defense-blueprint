@@ -1,0 +1,13 @@
+risk_id,threat,attack_path,likelihood,impact,controls,residual_likelihood,residual_impact
+R01,Spear-phishing with a malicious attachment or credential-harvesting link,Internet -> mail gateway -> user mailbox -> endpoint,5,4,C-MAL-01;C-MAL-02;C-MAL-03;C-MAL-05;C-ID-01,3,3
+R02,Ransomware spreading from the user LAN to file and database servers,User LAN -> SMB -> application and database zones,4,5,C-FW-03;C-IDS-02;C-IDS-04;C-MAL-03;C-MAL-04;C-MAL-06,2,3
+R03,"Web application exploitation (SQL injection, RCE) of the public site",Internet -> reverse proxy or ALB -> app tier,4,5,C-FW-06;C-IDS-01;C-OPS-01;C-IDS-04,2,4
+R04,Lateral movement from a compromised DMZ host into the internal network,"DMZ -> internal firewall -> app, core or database zone",3,5,C-FW-01;C-FW-03;C-IDS-02;C-IDS-04,2,4
+R05,Misconfigured cloud security group or public storage exposing data,Internet -> VPC resource with overly broad rule,4,4,C-FW-04;C-OPS-02;C-IDS-03,2,3
+R06,Stolen VPN or remote-access credentials used to pivot into the hybrid network,Internet -> VPN gateway -> internal or cloud zones,3,5,C-ID-01;C-FW-03;C-IDS-05;C-IDS-04,2,4
+R07,Data exfiltration or command-and-control over DNS tunnelling or HTTPS,Internal host -> Internet,3,4,C-FW-02;C-FW-05;C-MAL-05;C-IDS-01;C-IDS-05,2,3
+R08,Compromised privileged account abusing the management plane,Admin credentials -> jump host or cloud console,2,5,C-ID-01;C-IDS-04;C-IDS-05;C-OPS-03,1,4
+R09,"Distributed denial of service against public web, mail or DNS services",Internet -> DMZ or ALB,4,3,C-FW-07;C-FW-01;C-FW-06,2,2
+R10,Zero-day exploit with no signature in an edge device or endpoint,Any exposed service,2,5,C-MAL-02;C-MAL-03;C-MAL-04;C-IDS-02;C-FW-03;C-MAL-06,2,3
+R11,Leaked cloud access keys (for example committed to a public repository),Internet -> cloud control plane API,3,5,C-ID-02;C-IDS-03;C-OPS-02,2,3
+R12,Unpatched vulnerabilities in workloads and appliances,Any reachable service,4,4,C-OPS-01;C-IDS-01;C-IDS-04,2,3

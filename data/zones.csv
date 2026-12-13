@@ -1,0 +1,13 @@
+zone_id,name,cidr,location,trust_level,description
+INTERNET,Internet,0.0.0.0/0,external,0,"Untrusted public network (customers, attackers, partners)"
+FW_SELF,Firewall self zone,192.0.2.10/32,on-prem,2,Perimeter firewall's own public address (VPN termination)
+DMZ,Demilitarized zone,10.10.10.0/24,on-prem,1,"Internet-facing services: reverse proxy/WAF .10, mail gateway .20, external DNS .30, remote VPN .40, web proxy .50"
+USER,User LAN,10.10.20.0/24,on-prem,2,Employee workstations (EDR agents)
+APP,Application servers,10.10.30.0/24,on-prem,3,"App servers .32/28, mail server .25, file server .30"
+CORE,Core services,10.10.40.0/24,on-prem,4,"Active Directory DC .5, internal DNS .10, WSUS .20"
+DB,Database tier,10.10.50.0/24,on-prem,4,On-prem SQL Server .10
+MGMT,Management and security tools,10.10.90.0/24,on-prem,5,"Jump host .5, SIEM .10, IDS console .15, EDR/HIDS manager .20, sandbox .30, vulnerability scanner .40"
+CLOUD_PUB,Cloud public subnet,10.20.1.0/24,cloud,1,"ALB + AWS WAF .10, NAT gateway .100, AWS Network Firewall endpoint"
+CLOUD_APP,Cloud app subnet,10.20.10.0/24,cloud,3,Private application tier (EC2/containers)
+CLOUD_DATA,Cloud data subnet,10.20.20.0/24,cloud,4,"Private RDS PostgreSQL .10, no internet route"
+CLOUD_SEC,Cloud security tooling,10.20.90.0/24,cloud,5,"Traffic-mirroring IDS sensor .10, log forwarder .20, session manager endpoints"
